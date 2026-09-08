@@ -1,7 +1,4 @@
-import { useState } from 'react'
-
 import './App.css'
-import { BackgroundBeamsWithCollision } from './components/ui/background-beams-with-collision'
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import AboutSection from './components/AboutSection';
@@ -12,24 +9,21 @@ import ServicesSection from './components/ServicesSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 
-
 function App() {
   return (
-    <>
-      <BackgroundBeamsWithCollision />
-
-      <main className=" min-h-screen w-full overflow-x-hidden relative">
-        <Navbar/>
-        <HeroSection/>
-        <AboutSection/>
-        <SkillsSection/>
-        <ExperienceSection/>
-        <ProjectsSection/>
-        <ServicesSection/>
-        <ContactSection/>
-        <Footer/>
+    <div style={{ background: '#F5F4F0', minHeight: '100vh' }}>
+      <Navbar />
+      <main className="w-full overflow-x-hidden">
+        <HeroSection />
+        <AboutSection />
+        <SkillsSection />
+        <ExperienceSection />
+        <ProjectsSection />
+        <ServicesSection />
+        <ContactSection />
+        <Footer />
       </main>
-    </>
+    </div>
   );
 }
 

@@ -1,18 +1,14 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { Mail, MapPin, Phone, User, AtSign, MessageSquare, Terminal, SendHorizontal } from "lucide-react";
+import { Mail, MapPin, SendHorizontal } from "lucide-react";
 import emailjs from '@emailjs/browser';
 
 const ContactSection = () => {
     const ref = useRef(null);
-    const formRef = useRef(); // Reference for EmailJS
-    const isInView = useInView(ref, { once: true, margin: "-100px" });
+    const formRef = useRef();
+    const isInView = useInView(ref, { once: true, margin: "-80px" });
 
-    const [formData, setFormData] = useState({
-        name: "",
-        email: "",
-        message: "",
-    });
+    const [formData, setFormData]     = useState({ name: "", email: "", message: "" });
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     const handleChange = (e) => {
@@ -23,13 +19,12 @@ const ContactSection = () => {
         e.preventDefault();
         setIsSubmitting(true);
 
-        const serviceId = import.meta.env.VITE_SERVICE_ID;
+        const serviceId  = import.meta.env.VITE_SERVICE_ID;
         const templateId = import.meta.env.VITE_TEMPLATE_ID;
-        const publicKey = import.meta.env.VITE_PUBLIC_KEY;
+        const publicKey  = import.meta.env.VITE_PUBLIC_KEY;
 
         try {
             await emailjs.sendForm(serviceId, templateId, formRef.current, publicKey);
-
             alert("Message sent successfully! I'll get back to you soon.");
             setFormData({ name: "", email: "", message: "" });
         } catch (error) {
@@ -41,114 +36,99 @@ const ContactSection = () => {
     };
 
     const contactInfo = [
-        {
-            icon: Mail,
-            label: "Email",
-            value: "Sauravanand1608@gmail.com",
-            href: "mailto:Sauravanand1608@gmail.com",
-            color: "text-violet-400"
-        },
-        {
-            icon: MapPin,
-            label: "Location",
-            value: "New Delhi, India",
-            href: null,
-            color: "text-blue-400"
-        },
+        { icon: Mail,   label: "Email",    value: "Sauravanand1608@gmail.com", href: "mailto:Sauravanand1608@gmail.com" },
+        { icon: MapPin, label: "Location", value: "New Delhi, India",           href: null },
     ];
 
     return (
-        <section id="contact" className="py-16 md:py-24 relative" ref={ref}>
-            {/* Background Glows */}
-            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[1000px] h-[400px] bg-fuchsia-600/10 blur-[120px] rounded-full pointer-events-none" />
+        <section id="contact" ref={ref} style={{ background: "#EFEDE8", padding: "96px 0" }}>
+            <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 32px" }}>
 
-            <div className="container mx-auto px-4 md:px-6 relative z-10">
+                {/* Section header */}
+                <div style={{ borderTop: "1px solid #DEDBD4", paddingTop: 24, marginBottom: 64 }}>
+                    <span className="section-number">06 — Contact</span>
+                </div>
 
-                {/* HEADER */}
                 <motion.div
-                    initial={{ opacity: 0, y: 50 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+                    initial={{ opacity: 0, y: 24 }}
+                    animate={isInView ? { opacity: 1, y: 0 } : {}}
                     transition={{ duration: 0.6 }}
-                    className="flex flex-col items-center mb-12 md:mb-16 text-center"
                 >
-                    <h2 className="text-3xl md:text-6xl font-black text-white tracking-tighter mb-4">
-                        GET IN <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-fuchsia-400">TOUCH</span>
-                    </h2>
-                    <div className="w-24 h-1.5 bg-gradient-to-r from-violet-600 to-fuchsia-600 mx-auto rounded-full mb-6 shadow-[0_0_20px_rgba(139,92,246,0.5)]" />
-                    <p className="text-gray-400 max-w-2xl mx-auto text-base md:text-lg font-light">
-                        Have a project in mind? Let's build something amazing together.
-                    </p>
-                </motion.div>
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 64 }} className="contact-grid">
 
-                <div className="grid lg:grid-cols-2 gap-10 md:gap-20 max-w-6xl mx-auto">
+                        {/* Left: heading + info */}
+                        <div>
+                            <h2 style={{
+                                fontFamily: "'DM Serif Display', Georgia, serif",
+                                fontSize: "clamp(36px, 4vw, 60px)",
+                                fontWeight: 400,
+                                color: "#111",
+                                letterSpacing: "-0.02em",
+                                lineHeight: 1.1,
+                                marginBottom: 24,
+                            }}>
+                                Let's build<br /><em>something.</em>
+                            </h2>
 
-                    {/* LEFT SIDE: CONTACT INFO */}
-                    <motion.div
-                        initial={{ opacity: 0, x: -40 }}
-                        animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -40 }}
-                        transition={{ duration: 0.6, delay: 0.2 }}
-                        className="space-y-8 md:space-y-10"
-                    >
-                        <div className="space-y-4">
-                            <h3 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
-                                Let's Talk
-                            </h3>
-                            <p className="text-gray-400 text-base md:text-lg leading-relaxed font-light">
-                                I'm currently open to new opportunities and collaborations.
-                                Whether you have a question or just want to say hi, I'll try my best to get back to you!
+                            <p style={{
+                                fontFamily: "'Inter', sans-serif",
+                                fontSize: 15,
+                                lineHeight: 1.8,
+                                color: "#666",
+                                marginBottom: 48,
+                                maxWidth: 380,
+                            }}>
+                                I'm open to new opportunities and collaborations. Whether you have a project in mind or just want to say hi — reach out.
                             </p>
+
+                            {/* Contact info */}
+                            <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+                                {contactInfo.map((info) => (
+                                    <div key={info.label} style={{ display: "flex", alignItems: "center", gap: 16 }}>
+                                        <div style={{
+                                            width: 36, height: 36,
+                                            border: "1px solid #DEDBD4",
+                                            borderRadius: 6,
+                                            display: "flex", alignItems: "center", justifyContent: "center",
+                                            color: "#555", flexShrink: 0,
+                                        }}>
+                                            <info.icon size={16} />
+                                        </div>
+                                        <div>
+                                            <p style={{ fontFamily: "'DM Mono', monospace", fontSize: 10, color: "#999", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 2 }}>
+                                                {info.label}
+                                            </p>
+                                            {info.href ? (
+                                                <a
+                                                    href={info.href}
+                                                    style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, fontWeight: 500, color: "#111", textDecoration: "none", transition: "opacity 0.2s" }}
+                                                    onMouseEnter={e => e.target.style.opacity = "0.6"}
+                                                    onMouseLeave={e => e.target.style.opacity = "1"}
+                                                >
+                                                    {info.value}
+                                                </a>
+                                            ) : (
+                                                <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, fontWeight: 500, color: "#111" }}>{info.value}</p>
+                                            )}
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
                         </div>
 
-                        <div className="space-y-4 md:space-y-6">
-                            {contactInfo.map((info, index) => (
-                                <motion.div
-                                    key={info.label}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                                    transition={{ duration: 0.4, delay: 0.3 + index * 0.1 }}
-                                    className="group flex items-center gap-5 p-5 rounded-3xl bg-[#0a0a0a] border border-white/10 hover:border-violet-500/30 transition-all duration-300 hover:shadow-[0_0_30px_rgba(139,92,246,0.1)]"
-                                >
-                                    <div className="p-3.5 bg-white/5 rounded-xl border border-white/5 text-gray-500 group-hover:text-violet-400 transition-colors">
-                                        <info.icon size={24} />
-                                    </div>
+                        {/* Right: form */}
+                        <div>
+                            <form
+                                ref={formRef}
+                                onSubmit={handleSubmit}
+                                style={{ display: "flex", flexDirection: "column", gap: 32 }}
+                            >
+                                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }} className="form-name-email-grid">
+                                    {/* Name */}
                                     <div>
-                                        <p className="text-xs uppercase tracking-widest font-bold text-gray-600 mb-1">{info.label}</p>
-                                        {info.href ? (
-                                            <a href={info.href} className="text-base md:text-lg font-semibold text-white hover:text-violet-300 transition-colors break-all">
-                                                {info.value}
-                                            </a>
-                                        ) : (
-                                            <p className="text-base md:text-lg font-semibold text-white">{info.value}</p>
-                                        )}
-                                    </div>
-                                </motion.div>
-                            ))}
-                        </div>
-                    </motion.div>
-
-                    {/* RIGHT SIDE: DYNAMIC FORM */}
-                    <motion.div
-                        initial={{ opacity: 0, x: 40 }}
-                        animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 40 }}
-                        transition={{ duration: 0.6, delay: 0.4 }}
-                        className="relative"
-                    >
-                        {/* Changed p-8 to p-6 md:p-10 */}
-                        <div className="bg-[#0a0a0a]/80 backdrop-blur-xl border border-white/10 p-6 md:p-10 rounded-2xl relative z-10 overflow-hidden group shadow-2xl">
-
-                            <div className="absolute -top-24 -right-24 w-64 h-64 bg-violet-600/10 blur-3xl rounded-full group-hover:bg-violet-600/15 transition-colors duration-700" />
-
-                            <form ref={formRef} onSubmit={handleSubmit} className="space-y-6 relative z-10">
-                                <div className="flex items-center gap-3 mb-8 border-b border-white/10 pb-5">
-                                    <div className="p-2.5 bg-violet-600/20 rounded-md border border-violet-500/20 shadow-[0_0_15px_rgba(139,92,246,0.1)]">
-                                        <Terminal className="text-violet-400" size={20} />
-                                    </div>
-                                    <h3 className="text-lg md:text-xl font-bold text-white tracking-tight">Start Collaboration<span className="text-violet-500">_</span></h3>
-                                </div>
-
-                                <div className="grid md:grid-cols-2 gap-6">
-                                    <div className="space-y-2 relative group/input">
-                                        <User className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within/input:text-violet-400 transition-colors" size={20} />
+                                        <label style={{ fontFamily: "'DM Mono', monospace", fontSize: 10, color: "#999", letterSpacing: "0.1em", textTransform: "uppercase", display: "block", marginBottom: 8 }}>
+                                            Name
+                                        </label>
                                         <input
                                             type="text"
                                             id="name"
@@ -156,12 +136,16 @@ const ContactSection = () => {
                                             value={formData.name}
                                             onChange={handleChange}
                                             required
-                                            className="w-full pl-12 pr-5 py-4 bg-white/5 border border-white/10 rounded-2xl focus:outline-none focus:border-violet-500/50 focus:ring-2 focus:ring-violet-500/10 transition-all text-white placeholder:text-gray-700"
-                                            placeholder="Your Name"
+                                            placeholder="Your name"
+                                            className="input-underline"
                                         />
                                     </div>
-                                    <div className="space-y-2 relative group/input">
-                                        <AtSign className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within/input:text-violet-400 transition-colors" size={20} />
+
+                                    {/* Email */}
+                                    <div>
+                                        <label style={{ fontFamily: "'DM Mono', monospace", fontSize: 10, color: "#999", letterSpacing: "0.1em", textTransform: "uppercase", display: "block", marginBottom: 8 }}>
+                                            Email
+                                        </label>
                                         <input
                                             type="email"
                                             id="email"
@@ -169,14 +153,17 @@ const ContactSection = () => {
                                             value={formData.email}
                                             onChange={handleChange}
                                             required
-                                            className="w-full pl-12 pr-5 py-4 bg-white/5 border border-white/10 rounded-2xl focus:outline-none focus:border-violet-500/50 focus:ring-2 focus:ring-violet-500/10 transition-all text-white placeholder:text-gray-700"
-                                            placeholder="Your Email"
+                                            placeholder="your@email.com"
+                                            className="input-underline"
                                         />
                                     </div>
                                 </div>
 
-                                <div className="space-y-2 relative group/input">
-                                    <MessageSquare className="absolute left-4 top-5 text-gray-500 group-focus-within/input:text-violet-400 transition-colors" size={20} />
+                                {/* Message */}
+                                <div>
+                                    <label style={{ fontFamily: "'DM Mono', monospace", fontSize: 10, color: "#999", letterSpacing: "0.1em", textTransform: "uppercase", display: "block", marginBottom: 8 }}>
+                                        Message
+                                    </label>
                                     <textarea
                                         id="message"
                                         name="message"
@@ -184,40 +171,59 @@ const ContactSection = () => {
                                         onChange={handleChange}
                                         required
                                         rows={5}
-                                        className="w-full pl-12 pr-5 py-4 bg-white/5 border border-white/10 rounded-2xl focus:outline-none focus:border-violet-500/50 focus:ring-2 focus:ring-violet-500/10 transition-all text-white placeholder:text-gray-700 resize-none"
-                                        placeholder="Transmission Data"
+                                        placeholder="Tell me about your project..."
+                                        className="input-underline"
+                                        style={{ resize: "none" }}
                                     />
                                 </div>
 
+                                {/* Submit */}
                                 <motion.button
                                     type="submit"
                                     disabled={isSubmitting}
-                                    className="w-full group relative overflow-hidden py-4 rounded-2xl font-bold text-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
-                                    whileHover={{ scale: 1.02 }}
+                                    className="btn-primary"
                                     whileTap={{ scale: 0.98 }}
+                                    style={{
+                                        width: "100%",
+                                        justifyContent: "center",
+                                        padding: "14px 28px",
+                                        fontSize: 14,
+                                        opacity: isSubmitting ? 0.6 : 1,
+                                        cursor: isSubmitting ? "not-allowed" : "pointer",
+                                    }}
                                 >
-                                    <div className="absolute inset-0   rounded-2xl transition-transform duration-300" />
-                                    <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-violet-400/20 to-transparent ease-in-out" />
-
-                                    <div className="relative flex items-center justify-center gap-3 text-white z-10">
-                                        {isSubmitting ? (
-                                            <>
-                                                <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                                                <span className="tracking-widest">TRANSMITTING...</span>
-                                            </>
-                                        ) : (
-                                            <>
-                                                <span className="tracking-wider">SEND_TRANSMISSION</span>
-                                                <SendHorizontal size={20} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300" />
-                                            </>
-                                        )}
-                                    </div>
+                                    {isSubmitting ? (
+                                        <>
+                                            <div style={{ width: 16, height: 16, border: "2px solid rgba(255,255,255,0.3)", borderTopColor: "#fff", borderRadius: "50%", animation: "spin 0.7s linear infinite" }} />
+                                            Sending...
+                                        </>
+                                    ) : (
+                                        <>
+                                            Send Message <SendHorizontal size={16} />
+                                        </>
+                                    )}
                                 </motion.button>
                             </form>
                         </div>
-                    </motion.div>
-                </div>
+                    </div>
+                </motion.div>
             </div>
+
+            <style>{`
+                @media (min-width: 768px) {
+                    .contact-grid {
+                        grid-template-columns: 1fr 1fr !important;
+                    }
+                }
+                @media (max-width: 480px) {
+                    .form-name-email-grid {
+                        grid-template-columns: 1fr !important;
+                    }
+                }
+                @keyframes spin {
+                    to { transform: rotate(360deg); }
+                }
+            `}</style>
         </section>
     );
 };

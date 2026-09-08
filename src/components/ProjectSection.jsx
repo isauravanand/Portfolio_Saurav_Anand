@@ -1,177 +1,180 @@
-import React from "react";
-import { CardBody, CardContainer, CardItem } from "../components/ui/3d-card";
 import { motion } from "framer-motion";
 import { Github, ExternalLink, ArrowRight } from "lucide-react";
 
 const projects = [
     {
-        title: "Nexfolio - AI Resume Builder",
-        description: "An AI-powered platform that generates professional resumes instantly. Features real-time previews, PDF export, and AI content suggestions.",
+        title: "Nexfolio — AI Resume Builder",
+        description: "An AI-powered platform that generates professional resumes instantly. Features real-time previews, PDF export, and AI content suggestions powered by Gemini.",
         image: "https://res.cloudinary.com/doy1a2ods/image/upload/v1767374711/676c4e38-e95d-4c2b-9c2d-c96d10e62aac.png",
-        tags: ["React.Js", "Tailwind CSS", "Node.Js", "Express.Js", "MongoDB Atlas", "Vercel", "Render", "Gemini API",],
+        tags: ["React.js", "Node.js", "Express.js", "MongoDB", "Gemini API", "Vercel"],
         github: "https://github.com/isauravanand/NexFolio",
-        // demo: "https://nexfolio.app"
+        demo: null,
     },
     {
-        title: "SnapText - Real Time Chat",
-        description: "SnapText is a real-time chat application that enables seamless one-to-one and group messaging using WebSockets.",
+        title: "SnapText — Real-Time Chat",
+        description: "Real-time chat application enabling seamless one-to-one and group messaging using WebSockets, with user authentication and presence indicators.",
         image: "https://res.cloudinary.com/doy1a2ods/image/upload/v1767375618/ecc9de1d-b2d4-46ce-b08f-39c2e4aa857a.png",
-        tags: ["React.Js", "Styled Component", "Node.Js", "Express.Js", "MongoDB Atlas", "Socket.io", "Avatar APis"],
+        tags: ["React.js", "Node.js", "Express.js", "Socket.io", "MongoDB"],
         github: "https://github.com/isauravanand/snap-text",
-        // demo: "https://demo.com"
+        demo: null,
     },
     {
-        title: "Wanderlust - Hotel Listing",
-        description: "Wanderlust is a full-stack hotel listing and rental platform that allows users to browse, list, and manage hotels with per-night pricing.",
+        title: "Wanderlust — Hotel Listings",
+        description: "Full-stack hotel listing and rental platform. Users can browse, list, and manage properties with per-night pricing, image uploads, and reviews.",
         image: "https://res.cloudinary.com/doy1a2ods/image/upload/v1767375870/3b9a9faa-b44a-4854-8a41-dad06adeae74.png",
-        tags: ["EJS", "Material UI", "BootStrap", "Node.JS", "Express.Js", "Passport.Js", "Cloudinary"],
+        tags: ["EJS", "Bootstrap", "Node.js", "Express.js", "Passport.js", "Cloudinary"],
         github: "https://github.com/isauravanand/Wanderlust",
-        // demo: "https://demo.com"
-    }
+        demo: null,
+    },
 ];
 
 const ProjectsSection = () => {
     return (
-        <section id="projects" className="py-16 md:py-24 relative overflow-hidden">
-            {/* Background Glows */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1000px] h-[500px] bg-violet-600/10 blur-[120px] rounded-full opacity-40 pointer-events-none" />
+        <section id="projects" style={{ background: "#EFEDE8", padding: "96px 0" }}>
+            <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 32px" }}>
 
-            <div className="container mx-auto px-4 md:px-6 relative z-10">
+                {/* Section header */}
+                <div style={{ borderTop: "1px solid #DEDBD4", paddingTop: 24, marginBottom: 64 }}>
+                    <span className="section-number">04 — Projects</span>
+                </div>
 
-                {/* --- HEADER --- */}
-                <motion.div
-                    initial={{ opacity: 0, y: -20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
-                    className="flex flex-col items-center mb-10"
-                >
-                    <h2 className="text-3xl md:text-6xl font-black text-white tracking-tighter mb-4 text-center">
-                        FEATURED <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-fuchsia-400">PROJECTS</span>
+                <div style={{ marginBottom: 64 }}>
+                    <h2 style={{
+                        fontFamily: "'DM Serif Display', Georgia, serif",
+                        fontSize: "clamp(36px, 4vw, 60px)",
+                        fontWeight: 400,
+                        color: "#111",
+                        letterSpacing: "-0.02em",
+                        lineHeight: 1.1,
+                    }}>
+                        Selected<br /><em>work.</em>
                     </h2>
-                    <div className="w-24 h-1 bg-gradient-to-r from-violet-600 to-fuchsia-600 rounded-full shadow-[0_0_20px_rgba(139,92,246,0.6)]" />
-                </motion.div>
+                </div>
 
-                <div className="
-                    flex overflow-x-auto snap-x snap-mandatory gap-6 pb-8 -mx-4 px-4 
-                    md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-8 md:overflow-visible md:pb-0 md:mx-0 md:px-0
-                    scrollbar-hide
-                ">
-                    {projects.map((project, index) => (
-                        <CardContainer
-                            key={index}
-                            className="inter-var min-w-[85vw] md:min-w-0 snap-center"
+                {/* Projects grid */}
+                <div
+                    style={{
+                        display: "grid",
+                        gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+                        gap: 24,
+                        marginBottom: 48,
+                    }}
+                >
+                    {projects.map((project, idx) => (
+                        <motion.div
+                            key={idx}
+                            initial={{ opacity: 0, y: 24 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.5, delay: idx * 0.1 }}
+                            style={{
+                                background: "#F5F4F0",
+                                border: "1px solid #DEDBD4",
+                                borderRadius: 8,
+                                overflow: "hidden",
+                                display: "flex",
+                                flexDirection: "column",
+                                transition: "box-shadow 0.25s, border-color 0.25s, transform 0.25s",
+                                cursor: "default",
+                            }}
+                            whileHover={{ y: -4, boxShadow: "0 8px 32px rgba(0,0,0,0.08)", borderColor: "#aaa" }}
                         >
-                            <CardBody className="bg-[#0a0a0a]/90 relative group/card border-white/[0.1] w-full h-[550px] rounded-xl p-6 border transition-colors hover:border-violet-500/30 flex flex-col">
+                            {/* Image */}
+                            <div style={{ width: "100%", height: 200, overflow: "hidden", flexShrink: 0 }}>
+                                <img
+                                    src={project.image}
+                                    alt={project.title}
+                                    style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.4s" }}
+                                    onMouseEnter={e => e.target.style.transform = "scale(1.04)"}
+                                    onMouseLeave={e => e.target.style.transform = "scale(1)"}
+                                />
+                            </div>
 
-                                {/* Image Section */}
-                                <CardItem
-                                    translateZ="50"
-                                    className="w-full mt-2 h-48 flex-shrink-0"
-                                >
-                                    <div className="relative w-full h-full rounded-xl overflow-hidden group-hover/card:shadow-[0_0_30px_rgba(139,92,246,0.3)] transition-shadow duration-500">
-                                        <img
-                                            src={project.image}
-                                            height="1000"
-                                            width="1000"
-                                            className="h-full w-full object-cover group-hover/card:scale-110 transition-transform duration-500"
-                                            alt={project.title}
-                                        />
-                                        <div className="absolute inset-0 bg-violet-600/10 opacity-0 group-hover/card:opacity-100 transition-opacity" />
-                                    </div>
-                                </CardItem>
+                            {/* Content */}
+                            <div style={{ padding: "24px", display: "flex", flexDirection: "column", flex: 1 }}>
+                                <h3 style={{
+                                    fontFamily: "'Inter', sans-serif",
+                                    fontSize: 17,
+                                    fontWeight: 600,
+                                    color: "#111",
+                                    letterSpacing: "-0.01em",
+                                    marginBottom: 8,
+                                }}>
+                                    {project.title}
+                                </h3>
 
-                                {/* Title & Description */}
-                                <div className="mt-6 flex-grow flex flex-col">
-                                    <CardItem
-                                        translateZ="40"
-                                        className="text-2xl font-bold text-white mb-2 line-clamp-1"
-                                    >
-                                        {project.title}
-                                    </CardItem>
+                                <p style={{
+                                    fontFamily: "'Inter', sans-serif",
+                                    fontSize: 13,
+                                    lineHeight: 1.7,
+                                    color: "#666",
+                                    marginBottom: 16,
+                                    flex: 1,
+                                }}>
+                                    {project.description}
+                                </p>
 
-                                    <CardItem
-                                        as="p"
-                                        translateZ="30"
-                                        className="text-gray-400 text-sm mt-2 leading-relaxed line-clamp-3"
-                                    >
-                                        {project.description}
-                                    </CardItem>
-
-                                    {/* Tech Tags */}
-                                    <div className="flex flex-wrap gap-2 mt-4 h-[60px] overflow-hidden content-start">
-                                        {project.tags.map((tag, i) => (
-                                            <CardItem
-                                                key={i}
-                                                translateZ="20"
-                                                className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] text-gray-300 font-medium"
-                                            >
-                                                {tag}
-                                            </CardItem>
-                                        ))}
-                                    </div>
+                                {/* Tags */}
+                                <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 20 }}>
+                                    {project.tags.map((tag, i) => (
+                                        <span key={i} style={{
+                                            fontFamily: "'DM Mono', monospace",
+                                            fontSize: 10,
+                                            color: "#888",
+                                            border: "1px solid #DEDBD4",
+                                            borderRadius: 2,
+                                            padding: "2px 8px",
+                                            letterSpacing: "0.04em",
+                                        }}>
+                                            {tag}
+                                        </span>
+                                    ))}
                                 </div>
 
-                                {/* Action Buttons */}
-                                <div className="flex justify-between items-center mt-auto pt-4">
-                                    <CardItem
-                                        translateZ={20}
-                                        as="a"
-                                        href={project.demo}
-                                        target="__blank"
-                                        className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-normal text-white hover:text-violet-300 transition-colors"
-                                    >
-                                        <ExternalLink size={16} /> Live Demo
-                                    </CardItem>
-
-                                    <CardItem
-                                        translateZ={20}
-                                        as="a"
+                                {/* Actions */}
+                                <div style={{ display: "flex", gap: 12, borderTop: "1px solid #DEDBD4", paddingTop: 16 }}>
+                                    {project.demo && (
+                                        <a
+                                            href={project.demo}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            style={{ display: "flex", alignItems: "center", gap: 5, fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#555", textDecoration: "none", fontWeight: 500, transition: "color 0.2s" }}
+                                            onMouseEnter={e => e.currentTarget.style.color = "#111"}
+                                            onMouseLeave={e => e.currentTarget.style.color = "#555"}
+                                        >
+                                            <ExternalLink size={14} /> Live Demo
+                                        </a>
+                                    )}
+                                    <a
                                         href={project.github}
-                                        target="__blank"
-                                        className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-black text-xs font-bold hover:bg-violet-100 transition-colors"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        style={{ display: "flex", alignItems: "center", gap: 5, fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#555", textDecoration: "none", fontWeight: 500, transition: "color 0.2s", marginLeft: project.demo ? "auto" : 0 }}
+                                        onMouseEnter={e => e.currentTarget.style.color = "#111"}
+                                        onMouseLeave={e => e.currentTarget.style.color = "#555"}
                                     >
-                                        <Github size={16} /> GitHub
-                                    </CardItem>
+                                        <Github size={14} /> GitHub
+                                    </a>
                                 </div>
-                            </CardBody>
-                        </CardContainer>
+                            </div>
+                        </motion.div>
                     ))}
                 </div>
 
-                {/* --- SEE MORE BUTTON --- */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.4, duration: 0.6 }}
-                    className="flex justify-center mt-12 md:mt-20"
-                >
-                    <motion.a
+                {/* See More */}
+                <div style={{ display: "flex", justifyContent: "center" }}>
+                    <a
                         href="https://github.com/isauravanand?tab=repositories"
                         target="_blank"
-                        className="group relative inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white rounded-full font-bold shadow-[0_0_20px_rgba(139,92,246,0.3)] hover:shadow-[0_0_40px_rgba(139,92,246,0.6)] transition-all overflow-hidden"
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
+                        rel="noopener noreferrer"
+                        className="btn-ghost"
+                        style={{ display: "flex", alignItems: "center", gap: 8 }}
                     >
-                        <div className="absolute top-0 -inset-full h-full w-1/2 z-5 block transform -skew-x-12 bg-gradient-to-r from-transparent to-white opacity-20 group-hover:animate-shine" />
-                        <span className="relative z-10">See More Projects</span>
-                        <ArrowRight className="relative z-10 w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
-                    </motion.a>
-                </motion.div>
+                        See all projects on GitHub <ArrowRight size={15} />
+                    </a>
+                </div>
 
             </div>
-
-            {/* Optional: Hide Scrollbar CSS */}
-            <style jsx global>{`
-                .scrollbar-hide::-webkit-scrollbar {
-                    display: none;
-                }
-                .scrollbar-hide {
-                    -ms-overflow-style: none;
-                    scrollbar-width: none;
-                }
-            `}</style>
         </section>
     );
 };

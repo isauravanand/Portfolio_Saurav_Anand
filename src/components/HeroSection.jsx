@@ -1,122 +1,210 @@
 import { motion } from "framer-motion";
-import { Github, Linkedin, Mail, FileDown } from "lucide-react"; // Imported FileDown icon
+import { Github, Linkedin, Mail, FileDown, ArrowDown } from "lucide-react";
 import profilePhoto from "../assets/profile.jpg";
-import ScrollVelocity from "./ui/ScrollVelocity";
 
 const HeroSection = () => {
     return (
         <section
             id="home"
-            className="min-h-[100dvh] w-full max-w-full flex items-center justify-center relative overflow-hidden py-24 lg:py-0 "
+            style={{
+                minHeight: "100dvh",
+                background: "#F5F4F0",
+                paddingTop: 100,
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "center",
+                position: "relative",
+                overflow: "hidden",
+            }}
         >
-            {/* Background Glow - Constrained */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[200%] h-full max-w-[800px]  rounded-full pointer-events-none" />
+            {/* Top metadata bar */}
+            <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 32px", width: "100%" }}>
 
-            <div className="container mx-auto px-4 relative z-10 h-full flex flex-col justify-center">
-                <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+                {/* Status line */}
+                <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.5 }}
+                    style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 40 }}
+                >
+                    <span style={{
+                        width: 7, height: 7, borderRadius: "50%", background: "#22c55e",
+                        display: "inline-block", flexShrink: 0
+                    }} />
+                    <span style={{
+                        fontFamily: "'DM Mono', monospace", fontSize: 11,
+                        color: "#999", letterSpacing: "0.1em", textTransform: "uppercase"
+                    }}>
+                        Available for work · New Delhi, India
+                    </span>
+                </motion.div>
 
-                    {/* --- IMAGE SECTION --- */}
+                {/* Main grid */}
+                <div style={{
+                    display: "grid",
+                    gridTemplateColumns: "1fr",
+                    gap: 48,
+                    alignItems: "center",
+                }}
+                    className="hero-grid"
+                >
+                    {/* Text content */}
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.8 }}
-                        className="order-1 lg:order-2 flex justify-center w-full mb-6"
-                    >
-                        <div className="relative">
-                            {/* Pulsing Aura */}
-                            <div className="absolute inset-0 bg-violet-600 rounded-full blur-[40px] opacity-20 animate-pulse" />
-
-                            {/* Image - Smaller on mobile to save space */}
-                            <div className="relative w-48 h-48 sm:w-64 sm:h-64 lg:w-96 lg:h-96 rounded-full p-1 bg-gradient-to-tr from-violet-500 via-fuchsia-500 to-transparent z-10">
-                                <div className="w-full h-full rounded-full overflow-hidden border-[3px] border-[#0a0a0a]">
-                                    <img
-                                        src={profilePhoto}
-                                        alt="Saurav Anand"
-                                        className="w-full h-full object-cover object-top"
-                                    />
-                                </div>
-                            </div>
-                        </div>
-                    </motion.div>
-
-                    {/* --- TEXT CONTENT --- */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.2 }}
-                        className="order-2 lg:order-1 text-center lg:text-left w-full"
+                        transition={{ duration: 0.7, delay: 0.1 }}
                     >
-                        <p className="text-violet-400 font-medium mb-2 tracking-widest text-sm uppercase">
-                            Hello, I'm
+                        <p style={{
+                            fontFamily: "'Inter', sans-serif",
+                            fontSize: 13,
+                            fontWeight: 500,
+                            color: "#999",
+                            letterSpacing: "0.12em",
+                            textTransform: "uppercase",
+                            marginBottom: 16,
+                        }}>
+                            Full-Stack Developer & AI Integrator
                         </p>
 
-                        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold mb-4 text-white leading-tight">
-                            Saurav{" "}
-                            <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-500 to-fuchsia-400">
-                                Anand
-                            </span>
+                        <h1 style={{
+                            fontFamily: "'DM Serif Display', Georgia, serif",
+                            fontSize: "clamp(52px, 8vw, 100px)",
+                            lineHeight: 1.0,
+                            fontWeight: 400,
+                            color: "#111",
+                            letterSpacing: "-0.02em",
+                            marginBottom: 32,
+                        }}>
+                            Saurav<br />Anand
                         </h1>
 
-                        {/* Velocity Scroll Container - STRICTLY CONSTRAINED */}
-                        <div className="w-full max-w-[90vw] mx-auto lg:mx-0 overflow-hidden py-2 mb-4 opacity-80">
-                            <ScrollVelocity
-                                texts={["Full-Stack Developer | AI-Integration | MERN Stack | Backend Engineer | Frontend Engineer |"]}
-                                velocity={20}
-                                className="text-base sm:text-xl font-light tracking-wide text-gray-400 whitespace-nowrap"
-                            />
-                        </div>
-
-                        <p className="text-gray-400 text-sm sm:text-base max-w-md mx-auto lg:mx-0 mb-8 leading-relaxed px-2">
+                        <p style={{
+                            fontFamily: "'Inter', sans-serif",
+                            fontSize: 16,
+                            lineHeight: 1.7,
+                            color: "#666",
+                            maxWidth: 440,
+                            marginBottom: 40,
+                        }}>
                             Building scalable applications using React.js, Node.js, and MongoDB.
                             Specialized in real-time systems and AI integrations.
                         </p>
 
-                        {/* Buttons - Stacked on Mobile */}
-                        {/* Changed grid layout for buttons to handle 3 items smoothly */}
-                        <div className="flex flex-col w-full gap-3 px-4 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start sm:px-0">
-                            <a
-                                href="#projects"
-                                className="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white rounded-full font-semibold text-center shadow-lg active:scale-95 transition-transform"
-                            >
+                        {/* CTA Buttons */}
+                        <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginBottom: 48 }}>
+                            <a href="#projects" className="btn-primary">
                                 View Projects
                             </a>
-
-                            <a
-                                href="#contact"
-                                className="w-full sm:w-auto px-8 py-3.5 bg-white/5 border border-white/10 text-white rounded-full font-medium text-center hover:bg-white/10 active:scale-95 transition-all"
-                            >
+                            <a href="#contact" className="btn-ghost">
                                 Contact Me
                             </a>
-
-                            {/* --- NEW RESUME BUTTON --- */}
                             <a
-                                href="https://drive.google.com/file/d/1ZttY9w_HK-0643P2g6EoTbyI_fzYoD69/view?usp=sharing" // Ensure this file is in your public folder
-                                download="Saurav_Anand_Resume.pdf"
-                                className="w-full sm:w-auto px-8 py-3.5 bg-white/5 border border-violet-500/30 text-violet-300 rounded-full font-medium text-center hover:bg-violet-500/10 active:scale-95 transition-all flex items-center justify-center gap-2"
+                                href="https://drive.google.com/file/d/1ZttY9w_HK-0643P2g6EoTbyI_fzYoD69/view?usp=sharing"
+                                className="btn-ghost"
+                                style={{ gap: 6 }}
+                                target="_blank"
+                                rel="noopener noreferrer"
                             >
-                                <FileDown size={18} /> Resume
+                                <FileDown size={15} />
+                                Resume
                             </a>
                         </div>
 
-                        {/* Social Links */}
-                        <div className="flex items-center justify-center lg:justify-start gap-6 mt-8">
+                        {/* Social links */}
+                        <div style={{ display: "flex", gap: 16 }}>
                             {[
-                                { Icon: Github, href: "https://github.com/isauravanand" },
-                                { Icon: Linkedin, href: "https://www.linkedin.com/in/saurav-anand-257037251/" },
-                                { Icon: Mail, href: "mailto:Sauravanand1608@gmail.com" }
-                            ].map((social, idx) => (
+                                { Icon: Github,   href: "https://github.com/isauravanand",                         label: "GitHub" },
+                                { Icon: Linkedin, href: "https://www.linkedin.com/in/saurav-anand-257037251/",     label: "LinkedIn" },
+                                { Icon: Mail,     href: "mailto:Sauravanand1608@gmail.com",                        label: "Email" },
+                            ].map(({ Icon, href, label }) => (
                                 <a
-                                    key={idx}
-                                    href={social.href}
-                                    className="text-gray-400 hover:text-white transition-colors p-2"
+                                    key={label}
+                                    href={href}
+                                    aria-label={label}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    style={{
+                                        width: 40, height: 40,
+                                        border: "1px solid #DEDBD4",
+                                        borderRadius: 6,
+                                        display: "flex", alignItems: "center", justifyContent: "center",
+                                        color: "#555",
+                                        transition: "border-color 0.2s, color 0.2s, background 0.2s",
+                                        textDecoration: "none",
+                                    }}
+                                    onMouseEnter={e => { e.currentTarget.style.borderColor = "#111"; e.currentTarget.style.color = "#111"; e.currentTarget.style.background = "#EFEDE8"; }}
+                                    onMouseLeave={e => { e.currentTarget.style.borderColor = "#DEDBD4"; e.currentTarget.style.color = "#555"; e.currentTarget.style.background = "transparent"; }}
                                 >
-                                    <social.Icon size={24} />
+                                    <Icon size={17} />
                                 </a>
                             ))}
                         </div>
                     </motion.div>
+
+                    {/* Profile photo */}
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.96 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.7, delay: 0.2 }}
+                        style={{ display: "flex", justifyContent: "center" }}
+                        className="hero-photo-col"
+                    >
+                        <div style={{
+                            width: "min(340px, 80vw)",
+                            aspectRatio: "1 / 1",
+                            border: "1px solid #DEDBD4",
+                            borderRadius: 8,
+                            overflow: "hidden",
+                            background: "#EFEDE8",
+                        }}>
+                            <img
+                                src={profilePhoto}
+                                alt="Saurav Anand"
+                                style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }}
+                            />
+                        </div>
+                    </motion.div>
                 </div>
+
+                {/* Bottom divider + scroll hint */}
+                <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.8 }}
+                    style={{
+                        marginTop: 64,
+                        borderTop: "1px solid #DEDBD4",
+                        paddingTop: 24,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                    }}
+                >
+                    <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, color: "#999", letterSpacing: "0.1em" }}>
+                        MERN · AI · Real-Time Systems
+                    </span>
+                    <span style={{ display: "flex", alignItems: "center", gap: 6, fontFamily: "'DM Mono', monospace", fontSize: 11, color: "#999", letterSpacing: "0.08em" }}>
+                        Scroll <ArrowDown size={12} />
+                    </span>
+                </motion.div>
             </div>
+
+            {/* Responsive style */}
+            <style>{`
+                @media (min-width: 768px) {
+                    .hero-grid {
+                        grid-template-columns: 1fr 1fr !important;
+                    }
+                    .hero-photo-col {
+                        order: 2;
+                    }
+                }
+                @media (max-width: 767px) {
+                    .hero-photo-col {
+                        order: -1;
+                    }
+                }
+            `}</style>
         </section>
     );
 };
